@@ -4,214 +4,278 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Kingdom - Episode 35</title>
+<title>Project Kingdom - Interactive Episode</title>
+
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;background:#080b12;color:white;
-  font-family:Arial,sans-serif;text-align:center
+ margin:0;background:#080b12;color:white;
+ font-family:Arial,sans-serif;padding:16px;
 }
-header{padding:18px;background:#111827}
-h1{font-size:22px;margin:5px}
-#episode{color:#9ca3af;font-size:13px}
+.container{max-width:850px;margin:auto}
+h1{text-align:center;color:#e8c879}
+.subtitle{text-align:center;color:#aab2c3}
 .player{
-  max-width:1000px;margin:20px auto;padding:12px
+ background:#151b29;border:1px solid #30394c;
+ border-radius:16px;overflow:hidden;margin-top:20px;
 }
-.screen{
-  position:relative;width:100%;aspect-ratio:16/9;
-  overflow:hidden;background:#000;border-radius:12px
+.scene-image{
+ width:100%;aspect-ratio:16/9;object-fit:cover;
+ display:block;background:#080b12;
 }
-#sceneImage{
-  width:100%;height:100%;object-fit:cover;
-  animation:camera 12s ease-in-out infinite alternate;
-  opacity:1;transition:opacity .7s
+.content{padding:18px}
+.scene-title{font-size:22px;color:#f3d58b}
+.narration{line-height:1.6;color:#e0e5ef}
+.dialogue{
+ background:#202a3d;padding:12px;border-radius:10px;
+ margin:10px 0;line-height:1.5;
 }
-@keyframes camera{
-  from{transform:scale(1) translate(0,0)}
-  to{transform:scale(1.18) translate(-2%,1%)}
-}
-.overlay{
-  position:absolute;bottom:0;left:0;right:0;
-  padding:30px 15px 16px;
-  background:linear-gradient(transparent,rgba(0,0,0,.9));
-  text-align:left
-}
-#sceneTitle{font-size:20px;font-weight:bold}
-#sceneNumber{font-size:12px;color:#cbd5e1;margin-top:5px}
-.controls{
-  display:flex;justify-content:center;gap:10px;
-  flex-wrap:wrap;margin:18px 0
-}
+.speaker{color:#f3d58b;font-weight:bold}
+.choices{display:grid;gap:10px;margin-top:18px}
 button{
-  border:0;border-radius:8px;padding:12px 20px;
-  background:#2563eb;color:white;font-size:15px
+ border:0;border-radius:10px;padding:14px;
+ font-size:15px;font-weight:bold;cursor:pointer;
 }
-button:active{background:#1d4ed8}
-.progress{
-  width:100%;height:7px;background:#263244;
-  border-radius:10px;overflow:hidden
+.choice{
+ background:#34445f;color:white;text-align:left;
 }
-#bar{height:100%;width:0;background:#38bdf8}
-#time{color:#9ca3af;font-size:12px;margin-top:8px}
-footer{padding:20px;color:#64748b;font-size:12px}
+.choice:disabled{opacity:.5;cursor:wait}
+.choice:hover{background:#53698e}
+.controls{
+ display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;
+}
+.controls button{background:#d5ad58;color:#111}
+.status{
+ color:#aab2c3;margin-top:14px;
+ font-size:13px;min-height:20px;
+}
+.footer{
+ text-align:center;color:#7e899d;
+ font-size:12px;margin:25px 0;
+}
 </style>
 </head>
+
 <body>
-<header>
-  <h1>PROJECT KINGDOM</h1>
-  <div id="episode">The Isothermal Defect: Protocol Synthesis</div>
-</header>
+<div class="container">
+
+<h1>PROJECT KINGDOM</h1>
+<p class="subtitle">An AI-powered interactive cartoon story</p>
 
 <div class="player">
-  <div class="screen">
-    <img id="sceneImage" alt="Kingdom animated scene">
-    <div class="overlay">
-      <div id="sceneTitle">Loading episode...</div>
-      <div id="sceneNumber"></div>
-    </div>
-  </div>
 
-  <div class="progress"><div id="bar"></div></div>
-  <div id="time">00:00 / 02:48</div>
+<img id="sceneImage" class="scene-image"
+src="https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-01.png"
+alt="Kingdom episode artwork">
 
-  <div class="controls">
-    <button onclick="previousScene()">Previous</button>
-    <button onclick="togglePlay()" id="playButton">Play</button>
-    <button onclick="nextScene()">Next</button>
-    <button onclick="restart()">Restart</button>
-  </div>
+<div class="content">
+
+<div id="sceneTitle" class="scene-title">
+The Isothermal Defect
 </div>
 
-<footer>PROJECT KINGDOM • AI STORY & ANIMATION EXPERIENCE</footer>
+<p id="narration" class="narration">
+A mysterious thermal signal threatens the Kingdom.
+Choose what happens next.
+</p>
+
+<div id="dialogueArea"></div>
+
+<h3 id="choiceHeading">What should happen next?</h3>
+<div id="choices" class="choices"></div>
+
+<div class="controls">
+<button onclick="restartStory()">Restart Story</button>
+</div>
+
+<div id="status" class="status">
+Ready to begin.
+</div>
+
+</div>
+</div>
+
+<div class="footer">
+Project Kingdom • Interactive Story Engine
+</div>
+</div>
 
 <script>
-const scenes = [
-  {
-    title:"The Thermal Creep",
-    image:"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-01.png"
-  },
-  {
-    title:"The Silver Sentinel",
-    image:"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-02.png"
-  },
-  {
-    title:"Toast-O-Matic's Arrival",
-    image:"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-03.png"
-  },
-  {
-    title:"The Silicate Seal",
-    image:"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-04.png"
-  },
-  {
-    title:"The Sovereign Silence",
-    image:"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-05.png"
-  },
-  {
-    title:"The Sub-Basement Ripple",
-    image:"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-06.png"
-  }
+const SUPABASE_URL =
+"https://gpkncgukwvydzgaaxdfb.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_cN5oSRM2H2Nz2NGxQP1jdQ_p1WlKShC";
+
+const ENGINE_URL =
+SUPABASE_URL + "/functions/v1/kingdom-interactive-engine";
+
+const SESSION_STORAGE_KEY = "kingdom_interactive_session";
+
+const images = [
+"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-01.png",
+"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-02.png",
+"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-03.png",
+"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-04.png",
+"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-05.png",
+"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-06.png"
 ];
 
-const sceneDuration = 28;
-const totalDuration = scenes.length * sceneDuration;
-let currentScene = 0;
-let elapsed = 0;
-let playing = false;
-let timer = null;
-
-const image = document.getElementById("sceneImage");
-const title = document.getElementById("sceneTitle");
-const number = document.getElementById("sceneNumber");
-const bar = document.getElementById("bar");
-const time = document.getElementById("time");
-const playButton = document.getElementById("playButton");
-
-function showScene(){
-  const scene = scenes[currentScene];
-  image.style.opacity = 0;
-  setTimeout(()=>{
-    image.src = scene.image;
-    image.style.opacity = 1;
-  },250);
-  title.textContent = scene.title;
-  number.textContent =
-    "SCENE " + (currentScene+1) + " OF " + scenes.length;
-  image.style.animation = "none";
-  void image.offsetWidth;
-  image.style.animation = "camera 12s ease-in-out infinite alternate";
+let sessionId = localStorage.getItem(SESSION_STORAGE_KEY);
+if (!sessionId) {
+ sessionId = crypto.randomUUID();
+ localStorage.setItem(SESSION_STORAGE_KEY, sessionId);
 }
 
-function formatTime(seconds){
-  const m = Math.floor(seconds/60);
-  const s = seconds%60;
-  return String(m).padStart(2,"0")+":"+
-         String(s).padStart(2,"0");
+let sceneIndex = 0;
+let busy = false;
+
+const startingChoices = [
+ {
+  id:"A",
+  text:"Nova investigates the mysterious thermal signal instead of opening the door."
+ },
+ {
+  id:"B",
+  text:"Cora checks the pressure-vessel controls before the signal gets worse."
+ },
+ {
+  id:"C",
+  text:"Contact the Silver Sentinel and ask it to investigate the anomaly."
+ }
+];
+
+function showChoices(choices) {
+ const area = document.getElementById("choices");
+ area.innerHTML = "";
+
+ choices.forEach(choice => {
+  const button = document.createElement("button");
+  button.className = "choice";
+  button.textContent = choice.id + ". " + choice.text;
+  button.onclick = () => makeChoice(choice.text);
+  area.appendChild(button);
+ });
 }
 
-function updateProgress(){
-  bar.style.width = (elapsed/totalDuration*100)+"%";
-  time.textContent =
-    formatTime(elapsed)+" / "+formatTime(totalDuration);
+function setBusy(value) {
+ busy = value;
+ document.querySelectorAll(".choice").forEach(button => {
+  button.disabled = value;
+ });
 }
 
-function tick(){
-  if(!playing) return;
-  elapsed++;
-  const newScene = Math.min(
-    Math.floor(elapsed/sceneDuration), scenes.length-1
-  );
-  if(newScene !== currentScene){
-    currentScene = newScene;
-    showScene();
+async function makeChoice(choiceText) {
+ if (busy) return;
+
+ setBusy(true);
+ document.getElementById("status").textContent =
+ "Kingdom AI is creating your next scene...";
+
+ try {
+  const response = await fetch(ENGINE_URL, {
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "apikey":SUPABASE_KEY,
+    "Authorization":"Bearer " + SUPABASE_KEY
+   },
+   body:JSON.stringify({
+    mission_id:35,
+    scene_index:sceneIndex,
+    session_id:sessionId,
+    choice:choiceText
+   })
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+   throw new Error(result.error || "Story generation failed.");
   }
-  updateProgress();
-  if(elapsed >= totalDuration){
-    pause();
-  }
+
+  const scene = result.next_scene;
+
+  sceneIndex = result.generated_scene_index;
+
+  document.getElementById("sceneTitle").textContent =
+   scene.scene_title || "New Kingdom Scene";
+
+  document.getElementById("narration").textContent =
+   scene.narration || "";
+
+  document.getElementById("sceneImage").src =
+   images[Math.min(sceneIndex, images.length - 1)];
+
+  const dialogueArea = document.getElementById("dialogueArea");
+  dialogueArea.innerHTML = "";
+
+  (scene.dialogue || []).forEach(line => {
+   const div = document.createElement("div");
+   div.className = "dialogue";
+
+   const speaker = document.createElement("span");
+   speaker.className = "speaker";
+   speaker.textContent = line.speaker + ": ";
+
+   const words = document.createElement("span");
+   words.textContent = line.line;
+
+   const emotion = document.createElement("div");
+   emotion.style.color = "#aab2c3";
+   emotion.style.fontSize = "12px";
+   emotion.textContent = "Emotion: " + (line.emotion || "");
+
+   div.appendChild(speaker);
+   div.appendChild(words);
+   div.appendChild(emotion);
+   dialogueArea.appendChild(div);
+  });
+
+  document.getElementById("choiceHeading").textContent =
+   "Choose what happens next:";
+
+  showChoices(scene.next_choices || []);
+
+  document.getElementById("status").textContent =
+   "Scene saved successfully. Record ID: " +
+   result.saved_record_id;
+
+ } catch(error) {
+  document.getElementById("status").textContent =
+   "Error: " + error.message +
+   " — Please try again.";
+ } finally {
+  setBusy(false);
+ }
 }
 
-function play(){
-  if(elapsed >= totalDuration) restart();
-  playing = true;
-  playButton.textContent = "Pause";
-  timer = setInterval(tick,1000);
+function restartStory() {
+ sessionId = crypto.randomUUID();
+ localStorage.setItem(SESSION_STORAGE_KEY, sessionId);
+
+ sceneIndex = 0;
+
+ document.getElementById("sceneTitle").textContent =
+  "The Isothermal Defect";
+
+ document.getElementById("narration").textContent =
+  "A mysterious thermal signal threatens the Kingdom. Choose what happens next.";
+
+ document.getElementById("dialogueArea").innerHTML = "";
+
+ document.getElementById("sceneImage").src = images[0];
+
+ document.getElementById("choiceHeading").textContent =
+  "What should happen next?";
+
+ document.getElementById("status").textContent =
+  "New story session started.";
+
+ showChoices(startingChoices);
 }
 
-function pause(){
-  playing = false;
-  clearInterval(timer);
-  playButton.textContent = "Play";
-}
-
-function togglePlay(){
-  playing ? pause() : play();
-}
-
-function nextScene(){
-  currentScene = Math.min(currentScene+1,scenes.length-1);
-  elapsed = currentScene*sceneDuration;
-  showScene();
-  updateProgress();
-}
-
-function previousScene(){
-  currentScene = Math.max(currentScene-1,0);
-  elapsed = currentScene*sceneDuration;
-  showScene();
-  updateProgress();
-}
-
-function restart(){
-  pause();
-  currentScene = 0;
-  elapsed = 0;
-  showScene();
-  updateProgress();
-}
-
-showScene();
-updateProgress();
+showChoices(startingChoices);
 </script>
 </body>
 </html>
-
