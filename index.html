@@ -4,183 +4,321 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Kingdom | Interactive Cinema</title>
+<title>Project Kingdom | Interactive Cartoon</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#05070c;color:white;
- font-family:Arial,sans-serif;
+* {
+  box-sizing: border-box;
 }
-button{font-family:inherit}
-.cinema{
- width:100%;max-width:1100px;
- margin:auto;min-height:100vh;
- background:#090d17;
- display:flex;flex-direction:column;
+
+body {
+  margin: 0;
+  background: #05070c;
+  color: white;
+  font-family: Arial, sans-serif;
 }
-.topbar{
- display:flex;justify-content:space-between;
- align-items:center;padding:14px 18px;
- background:#0d1320;border-bottom:1px solid #273247;
+
+button {
+  font-family: inherit;
 }
-.logo{font-weight:bold;letter-spacing:2px;color:#e9c77e}
-.episode{font-size:12px;color:#9ba9bd}
-.stage{
- position:relative;width:100%;
- aspect-ratio:16/9;min-height:250px;
- overflow:hidden;background:#080b12;
+
+.cinema {
+  max-width: 1100px;
+  margin: auto;
+  min-height: 100vh;
+  background: #090d17;
 }
-.stage img{
- width:100%;height:100%;object-fit:cover;
- position:absolute;inset:0;
- animation:cinematicZoom 16s ease-in-out infinite alternate;
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: #0d1320;
+  border-bottom: 1px solid #293348;
 }
-@keyframes cinematicZoom{
- from{transform:scale(1)}
- to{transform:scale(1.13)}
+
+.logo {
+  color: #e9c77e;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
-.shade{
- position:absolute;inset:0;
- background:linear-gradient(
-  to top,rgba(0,0,0,.92),transparent 65%
- );
+
+.episode {
+  font-size: 11px;
+  color: #9ba9bd;
 }
-.scene-label{
- position:absolute;top:18px;left:18px;
- background:#0009;padding:8px 12px;
- border-radius:20px;font-size:12px;
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #080b12;
 }
-.caption{
- position:absolute;bottom:20px;left:7%;right:7%;
- text-align:center;
- text-shadow:0 2px 8px black;
- font-size:clamp(16px,3vw,24px);
- line-height:1.5;
+
+.stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: cameraMove 18s ease-in-out infinite alternate;
 }
-.story{
- padding:20px;
+
+@keyframes cameraMove {
+  from { transform: scale(1); }
+  to { transform: scale(1.10); }
 }
-.scene-title{
- font-size:clamp(21px,4vw,30px);
- color:#edce8d;margin-bottom:12px;
+
+.scene-label {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #000a;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  letter-spacing: 1px;
 }
-.narration{
- color:#d4dbe7;line-height:1.7;
- font-size:15px;margin-bottom:18px;
+
+.story {
+  padding: 20px;
+  background: #090d17;
+  border-top: 2px solid #293348;
 }
-.dialogue{
- border-left:3px solid #d9b56e;
- background:#141d2b;
- padding:13px 15px;
- margin:10px 0;border-radius:0 10px 10px 0;
- animation:fadeIn .6s ease;
+
+.scene-title {
+  color: #edce8d;
+  font-size: clamp(22px, 4vw, 30px);
+  margin-bottom: 12px;
 }
-.speaker{color:#f0cf88;font-weight:bold}
-.line{margin-top:5px;line-height:1.5}
-.emotion{font-size:11px;color:#92a1b7;margin-top:5px}
-@keyframes fadeIn{
- from{opacity:0;transform:translateY(10px)}
- to{opacity:1;transform:translateY(0)}
+
+.narration-panel {
+  background: #131c2a;
+  border-left: 3px solid #d9b56e;
+  border-radius: 7px;
+  padding: 15px;
+  margin-bottom: 18px;
 }
-.decision{
- display:none;margin-top:25px;
- animation:fadeIn .8s ease;
+
+.panel-label {
+  color: #e9c77e;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
 }
-.decision h3{
- color:#e9c77e;font-size:17px;
- letter-spacing:1px;
+
+.narration {
+  color: #e0e6ef;
+  font-size: 15px;
+  line-height: 1.7;
 }
-.choice{
- display:block;width:100%;text-align:left;
- padding:16px;margin:11px 0;
- background:linear-gradient(110deg,#19283b,#101827);
- border:1px solid #34445e;
- color:white;border-radius:12px;
- cursor:pointer;line-height:1.5;
- transition:.2s;
+
+.dialogue-heading {
+  color: #9eacc0;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin: 20px 0 10px;
 }
-.choice:hover{
- border-color:#e9c77e;
- transform:translateX(4px);
+
+.dialogue {
+  background: #172235;
+  border: 1px solid #2c3c55;
+  padding: 14px;
+  border-radius: 10px;
+  margin: 10px 0;
+  animation: fadeIn .5s ease;
 }
-.choice small{
- display:block;color:#e9c77e;
- margin-bottom:5px;font-size:11px;
- letter-spacing:1px;
+
+.speaker {
+  color: #f0cf88;
+  font-weight: bold;
+  margin-bottom: 7px;
 }
-.choice:disabled{opacity:.5;cursor:wait}
-.continue{
- display:none;background:#d8b56c;
- color:#111;border:0;border-radius:30px;
- padding:14px 28px;font-weight:bold;
- margin:20px auto;cursor:pointer;
+
+.line {
+  color: #ffffff;
+  line-height: 1.6;
+  font-size: 15px;
 }
-.status{
- text-align:center;color:#94a2b7;
- font-size:12px;padding:15px;
- min-height:42px;
+
+.emotion {
+  color: #8e9db2;
+  font-size: 11px;
+  margin-top: 7px;
 }
-.footer{
- text-align:center;color:#647188;
- font-size:11px;padding:18px;
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.decision {
+  display: none;
+  margin-top: 25px;
+  animation: fadeIn .6s ease;
+}
+
+.decision-title {
+  color: #e9c77e;
+  font-size: 15px;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.choice {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 16px;
+  margin: 11px 0;
+  background: linear-gradient(110deg, #1a293d, #101827);
+  border: 1px solid #34445e;
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  line-height: 1.5;
+  transition: .2s;
+}
+
+.choice:hover {
+  border-color: #e9c77e;
+  background: #25364f;
+}
+
+.choice small {
+  display: block;
+  color: #e9c77e;
+  margin-bottom: 5px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.choice:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.status {
+  text-align: center;
+  color: #9ba9bd;
+  font-size: 12px;
+  padding: 16px;
+  min-height: 45px;
+}
+
+.footer {
+  text-align: center;
+  color: #65738a;
+  font-size: 11px;
+  padding: 18px;
+}
+
+@media(max-width:600px) {
+  .topbar {
+    padding: 12px;
+  }
+
+  .logo {
+    font-size: 13px;
+  }
+
+  .episode {
+    font-size: 9px;
+  }
+
+  .story {
+    padding: 15px;
+  }
+
+  .stage {
+    min-height: 210px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <div class="cinema">
 
 <header class="topbar">
- <div class="logo">PROJECT KINGDOM</div>
- <div class="episode">INTERACTIVE CINEMA · EPISODE 01</div>
+  <div class="logo">PROJECT KINGDOM</div>
+  <div class="episode">INTERACTIVE CARTOON · EPISODE 01</div>
 </header>
 
 <section class="stage">
- <img id="artwork"
- src="https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-01.png"
- alt="Kingdom animated story artwork">
- <div class="shade"></div>
- <div class="scene-label" id="sceneNumber">SCENE 01</div>
- <div class="caption" id="caption">
- A mysterious signal awakens beneath the Kingdom...
- </div>
+
+  <img
+    id="artwork"
+    src="https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-01.png"
+    alt="Project Kingdom cartoon scene"
+  >
+
+  <div class="scene-label" id="sceneNumber">
+    SCENE 01
+  </div>
+
 </section>
 
 <main class="story">
- <div class="scene-title" id="sceneTitle">
- The Isothermal Defect
- </div>
 
- <div class="narration" id="narration">
- Deep inside the Kingdom, an unexplained thermal signal
- threatens the stability of the entire system.
- </div>
+  <div class="scene-title" id="sceneTitle">
+    The Isothermal Defect
+  </div>
 
- <div id="dialogueArea"></div>
+  <div class="narration-panel">
 
- <div class="decision" id="decision">
-  <h3>THE STORY IS IN YOUR HANDS</h3>
-  <div id="choices"></div>
- </div>
+    <div class="panel-label">
+      STORY NARRATION
+    </div>
 
- <button class="continue" id="continueButton"
- onclick="showChoicesAgain()">
- CONTINUE THE STORY
- </button>
+    <div class="narration" id="narration">
+      Deep inside the Kingdom, an unexplained thermal
+      signal threatens the stability of the entire system.
+    </div>
+
+  </div>
+
+  <div class="dialogue-heading" id="dialogueHeading">
+    CHARACTER DIALOGUE
+  </div>
+
+  <div id="dialogueArea"></div>
+
+  <section class="decision" id="decision">
+
+    <div class="decision-title">
+      WHAT HAPPENS NEXT?
+    </div>
+
+    <div id="choices"></div>
+
+  </section>
+
 </main>
 
 <div class="status" id="status">
- The story is ready.
+  Your story is ready.
 </div>
 
 <footer class="footer">
- PROJECT KINGDOM · EVERY CHOICE CHANGES THE STORY
+  PROJECT KINGDOM · EVERY CHOICE CHANGES THE STORY
 </footer>
 
 </div>
 
 <script>
+
+// SUPABASE CONNECTION
+
 const SUPABASE_URL =
 "https://gpkncgukwvydzgaaxdfb.supabase.co";
 
@@ -190,168 +328,266 @@ const SUPABASE_KEY =
 const ENGINE_URL =
 SUPABASE_URL + "/functions/v1/kingdom-interactive-engine";
 
-const images = [
-"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-01.png",
-"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-02.png",
-"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-03.png",
-"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-04.png",
-"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-05.png",
-"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-06.png"
-];
+
+// STORY SESSION
 
 const SESSION_KEY = "kingdom_cinema_session";
 
 let sessionId = localStorage.getItem(SESSION_KEY);
-if(!sessionId){
- sessionId = crypto.randomUUID();
- localStorage.setItem(SESSION_KEY,sessionId);
+
+if (!sessionId) {
+  sessionId = crypto.randomUUID();
+  localStorage.setItem(SESSION_KEY, sessionId);
 }
 
 let sceneIndex = 0;
-let currentChoices = [
- {
-  id:"A",
-  text:"Nova investigates the mysterious thermal signal instead of opening the door."
- },
- {
-  id:"B",
-  text:"Cora checks the pressure-vessel controls before the signal gets worse."
- },
- {
-  id:"C",
-  text:"Contact the Silver Sentinel and ask it to investigate the anomaly."
- }
-];
-
 let busy = false;
 
-function setStatus(message){
- document.getElementById("status").textContent=message;
+
+// STARTING STORY CHOICES
+
+let currentChoices = [
+  {
+    id: "A",
+    text: "Nova investigates the mysterious thermal signal instead of opening the door."
+  },
+  {
+    id: "B",
+    text: "Cora checks the pressure-vessel controls before the signal gets worse."
+  },
+  {
+    id: "C",
+    text: "Contact the Silver Sentinel and ask it to investigate the anomaly."
+  }
+];
+
+
+// STATUS
+
+function setStatus(message) {
+  document.getElementById("status").textContent = message;
 }
 
-function showDialogue(lines){
- const area=document.getElementById("dialogueArea");
- area.innerHTML="";
 
- (lines||[]).forEach(item=>{
-  const box=document.createElement("div");
-  box.className="dialogue";
+// DISPLAY CHARACTER DIALOGUE
 
-  const speaker=document.createElement("div");
-  speaker.className="speaker";
-  speaker.textContent=item.speaker||"Character";
+function showDialogue(lines) {
 
-  const line=document.createElement("div");
-  line.className="line";
-  line.textContent="“"+(item.line||"")+"”";
+  const area = document.getElementById("dialogueArea");
 
-  const emotion=document.createElement("div");
-  emotion.className="emotion";
-  emotion.textContent=item.emotion||"";
+  area.innerHTML = "";
 
-  box.append(speaker,line,emotion);
-  area.appendChild(box);
- });
-}
-
-function displayChoices(choices){
- const area=document.getElementById("choices");
- area.innerHTML="";
-
- currentChoices=choices||[];
-
- currentChoices.forEach(item=>{
-  const button=document.createElement("button");
-  button.className="choice";
-
-  const label=document.createElement("small");
-  label.textContent="STORY DIRECTION "+item.id;
-
-  const description=document.createElement("span");
-  description.textContent=item.text;
-
-  button.append(label,description);
-  button.onclick=()=>makeChoice(item.text);
-  area.appendChild(button);
- });
-
- document.getElementById("decision").style.display="block";
- document.getElementById("continueButton").style.display="none";
-}
-
-function showChoicesAgain(){
- displayChoices(currentChoices);
-}
-
-async function makeChoice(choiceText){
- if(busy)return;
-
- busy=true;
- document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
-
- document.getElementById("decision").style.display="none";
- document.getElementById("continueButton").style.display="none";
-
- setStatus("KINGDOM AI IS CREATING THE NEXT CINEMATIC SCENE...");
-
- try{
-  const response=await fetch(ENGINE_URL,{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "apikey":SUPABASE_KEY,
-    "Authorization":"Bearer "+SUPABASE_KEY
-   },
-   body:JSON.stringify({
-    mission_id:35,
-    scene_index:sceneIndex,
-    session_id:sessionId,
-    choice:choiceText
-   })
-  });
-
-  const result=await response.json();
-
-  if(!response.ok||!result.success){
-   throw new Error(result.error||"Scene generation failed");
+  if (!lines || lines.length === 0) {
+    area.innerHTML =
+      "<p style='color:#8291a7'>No dialogue in this scene.</p>";
+    return;
   }
 
-  const scene=result.next_scene;
-  sceneIndex=result.generated_scene_index;
+  lines.forEach(item => {
 
-  document.getElementById("sceneNumber").textContent=
-   "SCENE "+String(sceneIndex+1).padStart(2,"0");
+    const box = document.createElement("div");
+    box.className = "dialogue";
 
-  document.getElementById("sceneTitle").textContent=
-   scene.scene_title||"A New Kingdom Scene";
+    const speaker = document.createElement("div");
+    speaker.className = "speaker";
+    speaker.textContent = item.speaker || "Character";
 
-  document.getElementById("narration").textContent=
-   scene.narration||"";
+    const line = document.createElement("div");
+    line.className = "line";
+    line.textContent = "“" + (item.line || "") + "”";
 
-  document.getElementById("caption").textContent=
-   scene.visual_action||scene.narration||"";
+    const emotion = document.createElement("div");
+    emotion.className = "emotion";
+    emotion.textContent = item.emotion || "";
 
-  document.getElementById("artwork").src=
-   images[Math.min(sceneIndex,images.length-1)];
+    box.appendChild(speaker);
+    box.appendChild(line);
+    box.appendChild(emotion);
 
-  showDialogue(scene.dialogue);
+    area.appendChild(box);
 
-  currentChoices=scene.next_choices||[];
+  });
 
-  setStatus("NEW SCENE CREATED · DATABASE RECORD "+result.saved_record_id);
-
-  displayChoices(currentChoices);
-
- }catch(error){
-  setStatus("Could not generate scene: "+error.message);
-  document.getElementById("continueButton").style.display="block";
- }finally{
-  busy=false;
-  document.querySelectorAll(".choice").forEach(b=>b.disabled=false);
- }
 }
 
+
+// DISPLAY STORY CHOICES
+
+function displayChoices(choices) {
+
+  const area = document.getElementById("choices");
+
+  area.innerHTML = "";
+
+  currentChoices = choices || [];
+
+  if (currentChoices.length === 0) {
+
+    document.getElementById("decision").style.display = "none";
+
+    setStatus("This episode has reached its current ending.");
+
+    return;
+  }
+
+  currentChoices.forEach(item => {
+
+    const button = document.createElement("button");
+
+    button.className = "choice";
+
+    const label = document.createElement("small");
+    label.textContent = "STORY DIRECTION " + item.id;
+
+    const description = document.createElement("span");
+    description.textContent = item.text;
+
+    button.appendChild(label);
+    button.appendChild(description);
+
+    button.onclick = () => makeChoice(item.text);
+
+    area.appendChild(button);
+
+  });
+
+  document.getElementById("decision").style.display = "block";
+
+}
+
+
+// GENERATE NEXT SCENE
+
+async function makeChoice(choiceText) {
+
+  if (busy) return;
+
+  busy = true;
+
+  document.querySelectorAll(".choice").forEach(button => {
+    button.disabled = true;
+  });
+
+  document.getElementById("decision").style.display = "none";
+
+  setStatus("KINGDOM AI IS CREATING YOUR NEXT SCENE...");
+
+  try {
+
+    const response = await fetch(ENGINE_URL, {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + SUPABASE_KEY
+      },
+
+      body: JSON.stringify({
+
+        mission_id: 35,
+
+        scene_index: sceneIndex,
+
+        session_id: sessionId,
+
+        choice: choiceText
+
+      })
+
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+
+      throw new Error(
+        result.error || "Story generation failed."
+      );
+
+    }
+
+    const scene = result.next_scene;
+
+    // UPDATE STORY INDEX
+
+    sceneIndex = result.generated_scene_index;
+
+
+    // UPDATE SCENE NUMBER
+
+    document.getElementById("sceneNumber").textContent =
+      "SCENE " + String(sceneIndex + 1).padStart(2, "0");
+
+
+    // UPDATE SCENE TITLE
+
+    document.getElementById("sceneTitle").textContent =
+      scene.scene_title || "A New Kingdom Scene";
+
+
+    // UPDATE NARRATION
+
+    document.getElementById("narration").textContent =
+      scene.narration || "";
+
+
+    // KEEP CURRENT ARTWORK.
+    // DO NOT DISPLAY AN UNRELATED IMAGE.
+
+    // UPDATE DIALOGUE
+
+    showDialogue(scene.dialogue);
+
+
+    // UPDATE CHOICES
+
+    displayChoices(scene.next_choices);
+
+
+    // CONFIRM DATABASE SAVE
+
+    setStatus(
+      "SCENE SAVED SUCCESSFULLY · DATABASE RECORD " +
+      result.saved_record_id
+    );
+
+    window.scrollTo({
+      top: document.getElementById("sceneTitle").offsetTop - 20,
+      behavior: "smooth"
+    });
+
+  }
+
+  catch(error) {
+
+    setStatus(
+      "Unable to generate scene: " + error.message
+    );
+
+    document.getElementById("decision").style.display = "block";
+
+    document.querySelectorAll(".choice").forEach(button => {
+      button.disabled = false;
+    });
+
+  }
+
+  finally {
+
+    busy = false;
+
+  }
+
+}
+
+
+// INITIAL PLAYER
+
 displayChoices(currentChoices);
+
 </script>
+
 </body>
 </html>
