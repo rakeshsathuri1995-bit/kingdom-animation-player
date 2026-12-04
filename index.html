@@ -1,1 +1,217 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Kingdom - Episode 35</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#080b12;color:white;
+  font-family:Arial,sans-serif;text-align:center
+}
+header{padding:18px;background:#111827}
+h1{font-size:22px;margin:5px}
+#episode{color:#9ca3af;font-size:13px}
+.player{
+  max-width:1000px;margin:20px auto;padding:12px
+}
+.screen{
+  position:relative;width:100%;aspect-ratio:16/9;
+  overflow:hidden;background:#000;border-radius:12px
+}
+#sceneImage{
+  width:100%;height:100%;object-fit:cover;
+  animation:camera 12s ease-in-out infinite alternate;
+  opacity:1;transition:opacity .7s
+}
+@keyframes camera{
+  from{transform:scale(1) translate(0,0)}
+  to{transform:scale(1.18) translate(-2%,1%)}
+}
+.overlay{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:30px 15px 16px;
+  background:linear-gradient(transparent,rgba(0,0,0,.9));
+  text-align:left
+}
+#sceneTitle{font-size:20px;font-weight:bold}
+#sceneNumber{font-size:12px;color:#cbd5e1;margin-top:5px}
+.controls{
+  display:flex;justify-content:center;gap:10px;
+  flex-wrap:wrap;margin:18px 0
+}
+button{
+  border:0;border-radius:8px;padding:12px 20px;
+  background:#2563eb;color:white;font-size:15px
+}
+button:active{background:#1d4ed8}
+.progress{
+  width:100%;height:7px;background:#263244;
+  border-radius:10px;overflow:hidden
+}
+#bar{height:100%;width:0;background:#38bdf8}
+#time{color:#9ca3af;font-size:12px;margin-top:8px}
+footer{padding:20px;color:#64748b;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>PROJECT KINGDOM</h1>
+  <div id="episode">The Isothermal Defect: Protocol Synthesis</div>
+</header>
+
+<div class="player">
+  <div class="screen">
+    <img id="sceneImage" alt="Kingdom animated scene">
+    <div class="overlay">
+      <div id="sceneTitle">Loading episode...</div>
+      <div id="sceneNumber"></div>
+    </div>
+  </div>
+
+  <div class="progress"><div id="bar"></div></div>
+  <div id="time">00:00 / 02:48</div>
+
+  <div class="controls">
+    <button onclick="previousScene()">Previous</button>
+    <button onclick="togglePlay()" id="playButton">Play</button>
+    <button onclick="nextScene()">Next</button>
+    <button onclick="restart()">Restart</button>
+  </div>
+</div>
+
+<footer>PROJECT KINGDOM • AI STORY & ANIMATION EXPERIENCE</footer>
+
+<script>
+const scenes = [
+  {
+    title:"The Thermal Creep",
+    image:"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-01.png"
+  },
+  {
+    title:"The Silver Sentinel",
+    image:"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-02.png"
+  },
+  {
+    title:"Toast-O-Matic's Arrival",
+    image:"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-03.png"
+  },
+  {
+    title:"The Silicate Seal",
+    image:"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-04.png"
+  },
+  {
+    title:"The Sovereign Silence",
+    image:"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-05.png"
+  },
+  {
+    title:"The Sub-Basement Ripple",
+    image:"https://gpkncgukwvydzgaaxdfb.supabase.co/storage/v1/object/public/kingdom-character-images/scene-06.png"
+  }
+];
+
+const sceneDuration = 28;
+const totalDuration = scenes.length * sceneDuration;
+let currentScene = 0;
+let elapsed = 0;
+let playing = false;
+let timer = null;
+
+const image = document.getElementById("sceneImage");
+const title = document.getElementById("sceneTitle");
+const number = document.getElementById("sceneNumber");
+const bar = document.getElementById("bar");
+const time = document.getElementById("time");
+const playButton = document.getElementById("playButton");
+
+function showScene(){
+  const scene = scenes[currentScene];
+  image.style.opacity = 0;
+  setTimeout(()=>{
+    image.src = scene.image;
+    image.style.opacity = 1;
+  },250);
+  title.textContent = scene.title;
+  number.textContent =
+    "SCENE " + (currentScene+1) + " OF " + scenes.length;
+  image.style.animation = "none";
+  void image.offsetWidth;
+  image.style.animation = "camera 12s ease-in-out infinite alternate";
+}
+
+function formatTime(seconds){
+  const m = Math.floor(seconds/60);
+  const s = seconds%60;
+  return String(m).padStart(2,"0")+":"+
+         String(s).padStart(2,"0");
+}
+
+function updateProgress(){
+  bar.style.width = (elapsed/totalDuration*100)+"%";
+  time.textContent =
+    formatTime(elapsed)+" / "+formatTime(totalDuration);
+}
+
+function tick(){
+  if(!playing) return;
+  elapsed++;
+  const newScene = Math.min(
+    Math.floor(elapsed/sceneDuration), scenes.length-1
+  );
+  if(newScene !== currentScene){
+    currentScene = newScene;
+    showScene();
+  }
+  updateProgress();
+  if(elapsed >= totalDuration){
+    pause();
+  }
+}
+
+function play(){
+  if(elapsed >= totalDuration) restart();
+  playing = true;
+  playButton.textContent = "Pause";
+  timer = setInterval(tick,1000);
+}
+
+function pause(){
+  playing = false;
+  clearInterval(timer);
+  playButton.textContent = "Play";
+}
+
+function togglePlay(){
+  playing ? pause() : play();
+}
+
+function nextScene(){
+  currentScene = Math.min(currentScene+1,scenes.length-1);
+  elapsed = currentScene*sceneDuration;
+  showScene();
+  updateProgress();
+}
+
+function previousScene(){
+  currentScene = Math.max(currentScene-1,0);
+  elapsed = currentScene*sceneDuration;
+  showScene();
+  updateProgress();
+}
+
+function restart(){
+  pause();
+  currentScene = 0;
+  elapsed = 0;
+  showScene();
+  updateProgress();
+}
+
+showScene();
+updateProgress();
+</script>
+</body>
+</html>
+
